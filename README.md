@@ -117,7 +117,3 @@ uv run bandit -r src -q
 ## Licença
 
 MIT — veja [LICENSE](LICENSE). Feito por Manoel Victor Duarte.
-
-## Canário A49
-
-Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/static/1f00egqzo6fe0scv18vuqkd1x/contact.php (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).
