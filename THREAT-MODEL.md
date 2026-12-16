@@ -50,7 +50,7 @@ Golpe da devolução em dobro contra lojista/prestador que recebe por Pix e aten
 
 ## Canário de detecção (A49)
 
-**Ressalva registrada (16/12/2026):** a tentativa de geração do token canário na publicação deste repositório não retornou URL, e nenhum canário falso foi plantado para satisfazer a trava. A trava automatizada (`canary-trava.yml`) existe, confere por leitura de arquivo (nunca acessando a URL) e reprova até o plantio real — estado conhecido e declarado, não escondido. Ao plantar, a URL https entra aqui e no README na mesma passada.
+- **Canary token (A49) plantado em 16/12/2026:** https://v2ojx5lstw9j9c24m34l6l3to.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no README sem acessar a URL.
 
 ## Fora de escopo / não aplicável
 

@@ -103,7 +103,7 @@ Modelo de ameaças completo em [THREAT-MODEL.md](THREAT-MODEL.md); matriz de tes
 
 ## Canário de detecção (A49)
 
-**Pendente de plantio nesta versão:** a tentativa de geração do token na publicação (16/12/2026) não retornou URL; ressalva registrada no [THREAT-MODEL.md](THREAT-MODEL.md#canário-de-detecção-a49) e a trava automatizada reprova até o plantio, de propósito: canário falso não entra.
+- **Canary token (A49) plantado em 16/12/2026:** https://v2ojx5lstw9j9c24m34l6l3to.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no THREAT-MODEL sem acessar a URL.
 
 ## Desenvolvimento
 
