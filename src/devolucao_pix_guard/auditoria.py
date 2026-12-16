@@ -53,6 +53,8 @@ def _fsync_diretorio(caminho: Path) -> None:
         os.fsync(fd)
     finally:
         os.close(fd)
+
+
 TAMANHO_MAXIMO_AUDITORIA = 50_000_000
 
 
