@@ -104,3 +104,10 @@ a { color: var(--coral); font-weight: 700; }
 footer {
   max-width: 68rem; margin: 0 auto; padding: 0 1.25rem 2.5rem; color: var(--ameixa-suave);
 }
+
+/* Personalidade onda 3 (16/12/2026): Pix que volta — direção própria, fora do esqueleto repetido. */
+body{background-image:radial-gradient(circle at 10px 10px,#0f766e18 6px,transparent 7px);background-size:36px 24px}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:16px}
+button,.botao{border-radius:16px}
+header{border-bottom:4px solid #0f766e}
