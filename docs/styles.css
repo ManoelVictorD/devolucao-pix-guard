@@ -1,0 +1,106 @@
+/* Devolução Pix Guard — identidade própria: creme de papel, ameixa profunda,
+   coral de alerta, mostarda e verde-menta escuro. Serifada de cartaz nos
+   títulos, carimbo girado no veredito. Nada de paleta Armadaine. */
+:root {
+  --creme: #fff8ee;
+  --papel: #fffdf8;
+  --ameixa: #3b1230;
+  --ameixa-suave: #5c2a4a;
+  --coral: #c33d17;
+  --coral-claro: #fdeee7;
+  --mostarda: #f2b705;
+  --mostarda-fundo: #fdf3d3;
+  --menta: #0e7c66;
+  --menta-fundo: #e3f4ee;
+  --linha: #e8d9c8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--ameixa);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+}
+.topo {
+  display: flex; gap: 1.25rem; align-items: flex-start;
+  max-width: 68rem; margin: 0 auto; padding: 2.5rem 1.25rem 1rem;
+}
+.marca {
+  flex: 0 0 auto; width: 4rem; height: 4rem; border-radius: 1rem;
+  background: var(--ameixa); color: var(--mostarda);
+  display: grid; place-items: center; font-size: 2rem; font-weight: 800;
+  transform: rotate(-4deg);
+}
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 4.5vw, 3rem); margin: 0; letter-spacing: -0.01em;
+}
+h1 .destaque { color: var(--coral); }
+.subtitulo { max-width: 46rem; margin: 0.5rem 0 0; font-size: 1.05rem; }
+.selo-estado {
+  margin-left: auto; flex: 0 0 auto; background: var(--ameixa); color: var(--creme);
+  border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.82rem; font-weight: 700;
+}
+main { max-width: 68rem; margin: 0 auto; padding: 1rem 1.25rem 2rem; }
+.painel {
+  background: var(--papel); border: 2px solid var(--linha); border-radius: 1.25rem;
+  padding: 1.5rem; margin: 1.25rem 0;
+}
+h2 { font-family: Georgia, serif; margin-top: 0; font-size: 1.6rem; }
+.explicacao { color: var(--ameixa-suave); }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+button {
+  background: var(--coral); color: #fff; border: 2px solid var(--coral);
+  border-radius: 999px; padding: 0.55rem 1.1rem; font-weight: 700; cursor: pointer;
+  font-size: 0.95rem;
+}
+button.secundario { background: transparent; color: var(--ameixa); border-color: var(--ameixa); }
+button:hover { filter: brightness(1.08); }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--mostarda); outline-offset: 2px;
+}
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media (max-width: 760px) { .grade { grid-template-columns: 1fr; } .selo-estado { display: none; } }
+fieldset { border: 2px dashed var(--linha); border-radius: 1rem; padding: 1rem 1.1rem; margin: 0; }
+legend { font-family: Georgia, serif; font-weight: 700; padding: 0 0.4rem; }
+label { display: block; font-weight: 600; margin: 0.8rem 0 0.25rem; font-size: 0.92rem; }
+label.check { display: flex; gap: 0.5rem; align-items: center; font-weight: 600; }
+input, textarea {
+  width: 100%; padding: 0.55rem 0.7rem; border: 1.5px solid var(--linha);
+  border-radius: 0.6rem; background: #fff; color: var(--ameixa); font: inherit;
+}
+input[type="checkbox"] { width: auto; }
+.veredito {
+  display: flex; gap: 1.25rem; align-items: flex-start;
+  border-radius: 1rem; padding: 1.25rem; margin-top: 1.5rem; border: 2.5px solid;
+}
+.veredito.bloqueado { background: var(--coral-claro); border-color: var(--coral); }
+.veredito.liberado { background: var(--menta-fundo); border-color: var(--menta); }
+.veredito.atencao { background: var(--mostarda-fundo); border-color: #b07d00; }
+.carimbo {
+  flex: 0 0 auto; font-family: Georgia, serif; font-weight: 900; letter-spacing: 0.08em;
+  border: 3.5px solid currentColor; border-radius: 0.5rem; padding: 0.35rem 0.8rem;
+  transform: rotate(-6deg); font-size: 1.15rem; margin-top: 0.4rem;
+}
+.bloqueado .carimbo { color: var(--coral); }
+.liberado .carimbo { color: var(--menta); }
+.atencao .carimbo { color: #8a6200; }
+.veredito h3 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+.veredito p { margin: 0.25rem 0; }
+.veredito ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.guia { margin-top: 1.5rem; }
+.alerta-med {
+  background: var(--mostarda-fundo); border-left: 6px solid var(--mostarda);
+  border-radius: 0.5rem; padding: 0.9rem 1.1rem;
+}
+.trilha { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.86rem; }
+.trilha li { margin: 0.35rem 0; word-break: break-all; }
+pre {
+  background: var(--ameixa); color: var(--creme); border-radius: 0.9rem;
+  padding: 1rem 1.2rem; overflow-x: auto; font-size: 0.9rem;
+}
+a { color: var(--coral); font-weight: 700; }
+footer {
+  max-width: 68rem; margin: 0 auto; padding: 0 1.25rem 2.5rem; color: var(--ameixa-suave);
+}

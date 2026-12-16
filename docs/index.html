@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devolução Pix Guard — nunca devolva para outra chave</title>
+<meta name="description" content="Automação local em português que trava o golpe da devolução Pix em dobro: casa o pedido de devolução com a transação original, bloqueia e explica quando a chave pedida difere da origem e guia a devolução pela função da própria transação.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%233B1230'/%3E%3Cpath d='M20 24h18l-6-6M44 40H26l6 6' stroke='%23F2B705' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="marca" aria-hidden="true">⇄</div>
+  <div>
+    <h1>Devolução <span class="destaque">Pix Guard</span></h1>
+    <p class="subtitulo">O golpe é simples: o golpista paga, diz que foi engano, pede a devolução <strong>para outra chave</strong> — e depois contesta a compra original no MED. Você devolve <strong>duas vezes</strong>. Esta ferramenta casa cada pedido com a transação original, <strong>bloqueia e explica</strong> quando a chave pedida difere da origem, e guia a devolução pela função da própria transação.</p>
+  </div>
+  <div class="selo-estado">100% local · nada sai do navegador</div>
+</header>
+
+<main>
+  <section class="painel" aria-labelledby="titulo-simulador">
+    <h2 id="titulo-simulador">Simulador do balcão</h2>
+    <p class="explicacao">Dados de exemplo <strong>sintéticos</strong> (nenhum dado real). Troque os campos e veja o veredito na hora — é a mesma regra da ferramenta de linha de comando.</p>
+    <div class="acoes" role="group" aria-label="Cenários de exemplo">
+      <button type="button" data-cenario="golpe">O golpe da outra chave</button>
+      <button type="button" data-cenario="legitimo" class="secundario">Devolução legítima</button>
+      <button type="button" data-cenario="duplicada" class="secundario">Já devolvido</button>
+      <button type="button" data-cenario="med" class="secundario">Contestado no MED</button>
+    </div>
+
+    <div class="grade">
+      <fieldset>
+        <legend>Compra original (extrato)</legend>
+        <label>Valor recebido (R$)
+          <input id="tx-valor" inputmode="decimal" value="459,90" maxlength="20">
+        </label>
+        <label>Chave de quem pagou
+          <input id="tx-chave" value="cliente.sintetico@exemplo.invalid" maxlength="120" autocomplete="off">
+        </label>
+        <label>Nome de quem pagou
+          <input id="tx-nome" value="Cliente Sintético Um" maxlength="80" autocomplete="off">
+        </label>
+        <label>Já devolvido desta compra (R$)
+          <input id="tx-devolvido" inputmode="decimal" value="0,00" maxlength="20">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="tx-med"> Compra já contestada (MED)
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pedido de devolução (WhatsApp, balcão…)</legend>
+        <label>Valor pedido (R$)
+          <input id="ped-valor" inputmode="decimal" value="459,90" maxlength="20">
+        </label>
+        <label>Chave para onde pedem a devolução
+          <input id="ped-chave" value="+55 00 90000-9999" maxlength="120" autocomplete="off">
+        </label>
+        <label>Nome de quem pede
+          <input id="ped-nome" value="Cliente Sintético Um" maxlength="80" autocomplete="off">
+        </label>
+        <label>Mensagem do pedido
+          <textarea id="ped-motivo" rows="3" maxlength="300">paguei errado, foi engano, devolve urgente nessa outra chave, minha conta foi bloqueada</textarea>
+        </label>
+      </fieldset>
+    </div>
+
+    <div id="veredito" class="veredito bloqueado" aria-live="polite">
+      <div class="carimbo" id="carimbo">BLOQUEADO</div>
+      <div>
+        <h3 id="veredito-titulo">Analisando…</h3>
+        <p id="veredito-texto"></p>
+        <ul id="veredito-sinais"></ul>
+      </div>
+    </div>
+
+    <div class="guia">
+      <h3>O caminho seguro, sempre</h3>
+      <ol>
+        <li>Abra o aplicativo do banco onde o Pix caiu (nunca o link que mandaram).</li>
+        <li>Entre no extrato e toque na <strong>transação original</strong> recebida.</li>
+        <li>Use a função <strong>“Devolver” / “Devolver Pix”</strong> da própria transação.</li>
+        <li>Confira: o destino é a conta de origem, <strong>sem digitar chave nenhuma</strong>.</li>
+        <li>Confirme o valor e guarde o comprovante; registre na trilha de auditoria.</li>
+      </ol>
+      <p class="alerta-med"><strong>E se contestarem depois (MED)?</strong> Não devolva de novo. Responda ao banco com o comprovante da devolução pela transação e a trilha de auditoria. Quem devolveu pela função da transação não paga duas vezes; quem devolveu para chave digitada, geralmente paga. A contestação pode ser pedida em até 80 dias da transação — confirme sempre no seu banco.</p>
+    </div>
+  </section>
+
+  <section class="painel" aria-labelledby="titulo-trilha">
+    <h2 id="titulo-trilha">Trilha de auditoria desta sessão</h2>
+    <p class="explicacao">Cada veredito entra na trilha encadeada por hash, igual à ferramenta: adulterar um registro quebra a cadeia. Aqui é demonstração em memória — na CLI, a trilha é um arquivo só de acréscimo, sem guardar a chave inteira de ninguém.</p>
+    <ol id="trilha" class="trilha"></ol>
+    <p id="trilha-vazia" class="explicacao">Nenhum registro ainda — o primeiro veredito entra automaticamente.</p>
+  </section>
+
+  <section class="painel" aria-labelledby="titulo-cli">
+    <h2 id="titulo-cli">Na sua loja, em lote</h2>
+    <p class="explicacao">A ferramenta de linha de comando importa o extrato e os pedidos (CSV/JSON com validação rigorosa), analisa o lote inteiro, bloqueia o que for golpe e grava a trilha:</p>
+    <pre><code>devolucao-pix-guard analisar extrato.csv pedidos.csv --auditoria trilha.jsonl
+devolucao-pix-guard exemplo golpe
+devolucao-pix-guard verificar-auditoria trilha.jsonl
+devolucao-pix-guard registrar-devolucao trilha.jsonl TX-1001 459,90</code></pre>
+    <p class="explicacao">Código-fonte, formato dos arquivos e modelo de ameaças no repositório:
+      <a href="https://github.com/ManoelVictorD/devolucao-pix-guard">github.com/ManoelVictorD/devolucao-pix-guard</a>.
+      Licença MIT. Sem rede, sem conta, sem telemetria.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Regra de ouro: <strong>devolução só pela função da própria transação</strong> — nunca para chave digitada a pedido de quem chamou.</p>
+  <p>Feito por Manoel Victor Duarte · exemplos sintéticos, nenhum dado real · orientação geral, confirme prazos e funções no seu banco.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

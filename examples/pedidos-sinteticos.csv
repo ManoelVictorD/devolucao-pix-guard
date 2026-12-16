@@ -1,0 +1,3 @@
+id;transacao_id;valor;chave_destino_pedida;data_pedido;nome_solicitante;canal;motivo
+PED-1;TX-1001;459,90;+55 00 90000-9999;2026-12-16;Cliente Sintético Um;WhatsApp;paguei errado foi engano devolve urgente nessa outra chave
+PED-2;TX-1002;129,00;00 90000-0002;2026-12-16;Cliente Sintética Dois;balcão;produto com defeito

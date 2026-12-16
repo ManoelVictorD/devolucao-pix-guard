@@ -1,0 +1,8 @@
+[
+  {"id": "TX-2001", "data": "2026-12-10", "valor": 300.00,
+   "chave_origem": "compradora.sintetica@exemplo.invalid",
+   "nome_pagador": "Compradora Sintética", "ja_devolvido": 300.00},
+  {"id": "TX-2002", "data": "2026-12-11", "valor": "899,00",
+   "chave_origem": "+55 00 90000-0003", "nome_pagador": "Comprador Sintético",
+   "contestada_med": true}
+]

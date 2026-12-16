@@ -1,0 +1,10 @@
+[
+  {"id": "PED-3", "transacao_id": "TX-2001", "valor": "300,00",
+   "chave_destino_pedida": "compradora.sintetica@exemplo.invalid",
+   "data_pedido": "2026-12-16", "nome_solicitante": "Compradora Sintética",
+   "canal": "WhatsApp", "motivo": "ainda não recebi a devolução"},
+  {"id": "PED-4", "transacao_id": "TX-2002", "valor": "899,00",
+   "chave_destino_pedida": "+55 00 90000-0003",
+   "data_pedido": "2026-12-16", "nome_solicitante": "Comprador Sintético",
+   "canal": "e-mail", "motivo": "quero meu dinheiro de volta"}
+]
