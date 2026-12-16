@@ -1,2 +1,16 @@
+# CODEOWNERS — devolucao-pix-guard (baseline A70).
+# Configuração de agente/IDE é código executável: pastas de agente
+# têm dono explícito para qualquer mudança passar por revisão.
 * @ManoelVictorD
-.github/workflows/ @ManoelVictorD
+/.github/workflows/ @ManoelVictorD
+/.github/CODEOWNERS @ManoelVictorD
+/.github/dependabot.yml @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
+/src/ @ManoelVictorD
+/tests/ @ManoelVictorD
+/SECURITY.md @ManoelVictorD
+/THREAT-MODEL.md @ManoelVictorD
+/INCIDENT-RESPONSE.md @ManoelVictorD

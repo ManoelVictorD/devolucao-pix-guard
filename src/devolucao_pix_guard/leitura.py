@@ -79,6 +79,8 @@ def parse_valor_centavos(valor: object, campo: str, linha: int) -> int:
             raise ErroLeitura(f"linha {linha}: campo '{campo}' tem fração de centavo")
     elif isinstance(valor, str):
         texto = valor.strip().replace("R$", "").strip()
+        if len(texto) > 25:  # teto real tem 14 caracteres; acima é lixo/ataque
+            raise ErroLeitura(f"linha {linha}: campo '{campo}' é grande demais para ser real")
         if texto.startswith(("=", "+", "-", "@")):
             raise ErroLeitura(
                 f"linha {linha}: campo '{campo}' parece fórmula de planilha, não valor"
@@ -159,10 +161,13 @@ def _linhas(caminho: Path) -> list[dict]:
         if not leitor.fieldnames:
             raise ErroLeitura("CSV sem cabeçalho")
         linhas = []
-        for registro in leitor:
-            if None in registro:
-                raise ErroLeitura("CSV com coluna a mais em alguma linha")
-            linhas.append({k.strip(): v for k, v in registro.items()})
+        try:
+            for registro in leitor:
+                if None in registro:
+                    raise ErroLeitura("CSV com coluna a mais em alguma linha")
+                linhas.append({k.strip(): v for k, v in registro.items()})
+        except csv.Error as exc:  # NUL, campo gigante etc.: erro tratado, nunca cru
+            raise ErroLeitura(f"CSV inválido: {exc}") from exc
     else:
         raise ErroLeitura("formato não aceito: use .csv ou .json")
     if len(linhas) > LINHAS_MAXIMAS:
@@ -179,7 +184,9 @@ def _validar_esquema(linha: dict, permitidos: set, obrigatorios: set, numero: in
             f"linha {numero}: campo desconhecido {sorted(desconhecidos)} "
             f"(permitidos: {sorted(permitidos)})"
         )
-    faltando = {c for c in obrigatorios if not str(linha.get(c, "")).strip()}
+    faltando = {
+        c for c in obrigatorios if linha.get(c) is None or not str(linha.get(c, "")).strip()
+    }
     if faltando:
         raise ErroLeitura(f"linha {numero}: faltando campo obrigatório {sorted(faltando)}")
 

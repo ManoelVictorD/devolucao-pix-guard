@@ -144,9 +144,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      # setup-trivy por TAG (v0.2.6): o backend rejeita o pin por SHA sem
-      # tag para esta action; o SHA resolvido fica registrado no actions.lock.
-      - uses: aquasecurity/setup-trivy@v0.2.6
+      - uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514 # v0.2.6
         with:
           version: v0.77.0
           cache: true
@@ -184,6 +182,33 @@ jobs:
           mode: firewall-free
       - name: Instalar dependências sob o firewall
         run: sfw pip install -e ".[dev]"
+
+  sbom:
+    name: SBOM (CycloneDX)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Gerar SBOM a partir do lockfile
+        # Sem requirements.txt no repo: exportar do uv.lock (frozen,
+        # sem o projeto) e gerar o CycloneDX dessa lista exata.
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install uv==0.13.14 cyclonedx-bom==9.0.2
+          uv export --frozen --no-hashes --no-editable --extra dev --no-emit-project -o requirements-sbom.txt
+          cyclonedx-py requirements requirements-sbom.txt -o sbom.json
+      - name: Publicar SBOM
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sbom
+          path: sbom.json
 
   zizmor:
     name: zizmor (auditoria de workflows)
