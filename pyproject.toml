@@ -53,3 +53,11 @@ addopts = "-q"
 
 [tool.bandit]
 exclude_dirs = ["tests"]
+
+[tool.coverage.run]
+source = ["src/devolucao_pix_guard"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 92
+show_missing = true
