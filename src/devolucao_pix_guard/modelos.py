@@ -8,6 +8,8 @@ lojista mostra para a equipe não precisa carregar a chave inteira de ninguém.
 from __future__ import annotations
 
 import hashlib
+import hmac
+import secrets
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -130,9 +132,40 @@ def mascarar_chave(chave_normalizada: str) -> str:
     return f"*** ({tipo})"
 
 
-def hash_chave(chave_normalizada: str) -> str:
-    """Hash da chave para a trilha de auditoria (comparável, não reversível)."""
-    return hashlib.sha256(chave_normalizada.encode("utf-8")).hexdigest()
+ITERACOES_PBKDF2 = 600_000
+
+
+def hash_chave(chave_normalizada: str, sal: bytes | None = None) -> str:
+    """Hash da chave para a trilha: PBKDF2-HMAC-SHA256 com sal aleatório.
+
+    CPF/telefone/e-mail têm entropia baixa: SHA-256 sem sal é reversível por
+    dicionário (enumerar candidatos e comparar). Com sal aleatório de 16
+    bytes por registro e 600 mil iterações, cada registro exige ataque
+    próprio e caro, e dois registros da mesma chave não são comparáveis
+    entre si. Formato: ``pbkdf2-sha256$<iterações>$<sal hex>$<hash hex>``.
+    """
+    sal = secrets.token_bytes(16) if sal is None else sal
+    derivado = hashlib.pbkdf2_hmac(
+        "sha256", chave_normalizada.encode("utf-8"), sal, ITERACOES_PBKDF2
+    )
+    return f"pbkdf2-sha256${ITERACOES_PBKDF2}${sal.hex()}${derivado.hex()}"
+
+
+def verificar_hash_chave(chave_normalizada: str, registrado: str) -> bool:
+    """Confere uma chave contra o hash salgado gravado na trilha."""
+    try:
+        algoritmo, iteracoes, sal_hex, hash_hex = registrado.split("$")
+        if algoritmo != "pbkdf2-sha256":
+            return False
+        derivado = hashlib.pbkdf2_hmac(
+            "sha256",
+            chave_normalizada.encode("utf-8"),
+            bytes.fromhex(sal_hex),
+            int(iteracoes),
+        )
+    except (ValueError, TypeError):
+        return False
+    return hmac.compare_digest(derivado.hex(), hash_hex)
 
 
 def formatar_reais(centavos: int) -> str:

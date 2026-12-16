@@ -1,24 +1,48 @@
 # Matriz de testes — Devolução Pix Guard (A65)
 
-72 testes automatizados (`uv run pytest`), todos com dados sintéticos. Camada sem superfície é N/A declarado, nunca silêncio.
+84 testes automatizados expandidos dos `parametrize` (regras 28 + leitura/CLI 44 + fuzz 8 + regressão da auditoria 4), todos com dados sintéticos. Contagem corrigida na auditoria de 16/12/2026 (declarava 72).
 
-| Camada | Cobertura | Evidência |
+Regra: camada só é declarada com evidência localizável (arquivo de teste, job de CI ou leitura ao vivo); o resto é **GAP** nomeado ou **N/A** por superfície inexistente — nunca por improbabilidade, custo ou conveniência. Enumeração completa das 40 camadas da matriz vigente.
+
+| Camada | Estado | Evidência / justificativa |
 |---|---|---|
-| Unidade — regras | Normalização/máscara de chave, formatação de reais, cada veredito (golpe, duplicada, MED, valor maior, sem transação, atenção, liberado), casamento por id/end-to-end/valor+data/ambíguo, acúmulo no lote, sinais de pressão | `tests/test_regras.py` (28) |
-| Unidade — leitura | Valores pt-BR e rejeições (fórmula, negativo, zero, NaN/inf, fração de centavo, gigante), CSV/JSON de exemplo, campo desconhecido, id repetido, JSON duplicado, formato, vazio, data inválida, campo gigante | `tests/test_leitura_cli.py` |
-| Unidade — relatório | Máscara de chave, JSON válido, escape HTML (XSS), anti CSV-injection | `tests/test_leitura_cli.py` |
-| Unidade — auditoria | Cadeia encadeia e verifica, adulteração detectada, sem chave inteira, registro alimenta duplicada, recusa sobre cadeia quebrada | `tests/test_leitura_cli.py` |
-| Integração — CLI | `exemplo` (exit 2), `analisar` com auditoria, `verificar-auditoria`, `registrar-devolucao`, arquivo inexistente (exit 1), formato JSON | `tests/test_leitura_cli.py` |
-| Cenários de ponta a ponta | Golpe + legítimo, duplicada/MED/valor maior, parcial legítima + sem transação | `test_cenarios` + `examples/` |
-| Estática — lint/SAST | Ruff (E/F/W/B/S/UP) + formato; Bandit no núcleo | CI `lint` |
-| Dependências | pip-audit no lockfile, Trivy fs, Socket Firewall na instalação, lista de pacotes maliciosos conhecidos | CI `audit`/`trivy`/`socket` |
-| Segredos | Gitleaks histórico completo com config validada; TruffleHog verified/unknown | CI `gitleaks` + `secret-scan.yml` |
-| Workflows | zizmor; `actions.lock` verificado; permissões mínimas; timeout em todo job | CI `zizmor`/`lockfile` |
-| Demo web | Console silencioso e zero rede (CSP, sem inline, sem `console.*`, sem API de rede, sem import de rede no núcleo), `node --check` | CI `console` |
-| DAST | OWASP ZAP baseline contra o site publicado | `zap.yml` |
-| Disponibilidade | Uptime horário do Pages com issue de alerta | `uptime.yml` |
-| Canário A49 | Trava por leitura de arquivo; plantio pendente com ressalva (THREAT-MODEL) — a trava reprova até lá | `canary-trava.yml` |
-| Fuzzing/property | N/A parcial declarado: parser coberto por casos adversariais dirigidos (fórmula, duplicada, limites); sem fuzzer contínuo nesta versão | esta matriz |
-| E2E navegador | N/A: demo estática sem estado de servidor; regra espelhada coberta pelos testes do núcleo + trava de console | esta matriz |
-| Performance/carga | N/A: lote local limitado a 5.000 linhas por arquivo, análise linear | `leitura.py` limites |
-| Hardware/firmware/HIL | N/A: nenhuma superfície de hardware | — |
+| Unidade | ✅ | 84 testes expandidos: regras 28 (`tests/test_regras.py`), leitura/CLI 44, fuzz 8, regressão auditoria 4 |
+| Componente | GAP nomeado | sem teste de componente isolado da demo; regra espelhada coberta no núcleo — dono: mantenedor |
+| Integração | ✅ | CLI `analisar`/`verificar-auditoria`/`registrar-devolucao` com trilha real (`tests/test_leitura_cli.py`) |
+| Contrato/API | N/A | sem API/servidor; contrato é o esquema CSV/JSON fechado testado na leitura |
+| Sistema | ✅ | cenários ponta a ponta golpe+legítimo/duplicada/MED (`test_cenarios` + `examples/`) |
+| E2E/UI | GAP nomeado | demo estática sem E2E de navegador; trava de console no CI — dono: mantenedor |
+| Acessibilidade | GAP nomeado | sem auditoria automatizada (axe) da demo — dono: mantenedor |
+| Visual/regressão | GAP nomeado | sem screenshot diff automatizado — dono: mantenedor |
+| Performance | GAP nomeado | sem orçamento medido; tetos de 2 MB/5.000 linhas limitam o lote |
+| Carga | N/A | CLI local de um usuário, sem serviço concorrente |
+| Estresse | GAP nomeado | sem teste além dos tetos (arquivo/linhas/campo gigante são rejeição testada) |
+| Soak | N/A | processo curto por execução, sem estado de longa duração |
+| Spike | N/A | sem serviço; pico é arquivo maior, rejeitado pelo teto |
+| Segurança SAST | ✅ | Ruff (E/F/W/B/S/UP) + Bandit + CodeQL security-extended no CI |
+| Segurança DAST | ✅ | OWASP ZAP baseline contra o site publicado (`zap.yml`) |
+| Segurança IAST | N/A | sem aplicação servida instrumentável; CLI local + demo estática |
+| SCA | ✅ | pip-audit no `uv.lock`, Trivy fs, Socket Firewall instalando do lock exportado, SBOM CycloneDX |
+| Secret scan | ✅ | Gitleaks histórico completo + TruffleHog no CI |
+| Fuzz | GAP nomeado | superfície existe (parser CSV/JSON hostil): casos adversariais dirigidos em `tests/test_fuzz_leitura.py` (8), sem fuzzer contínuo — GAP, não N/A; dono: mantenedor |
+| Pentest | GAP nomeado | sem pentest dedicado; revisão adversarial da auditoria quíntupla registrada — dono: mantenedor |
+| Mutação | GAP nomeado | sem mutation testing nos módulos de regra — dono: mantenedor |
+| Property-based | GAP nomeado | sem Hypothesis; invariantes cobertas por casos dirigidos — dono: mantenedor |
+| Snapshot | GAP nomeado | sem snapshot de relatório; saídas conferidas por asserções |
+| Compatibilidade | GAP nomeado | Python 3.12.16 pinado no CI; sem matriz de versões/navegadores |
+| Dispositivo | GAP nomeado | demo sem teste em dispositivo real — dono: mantenedor |
+| Responsivo | GAP nomeado | CSS da demo sem teste de breakpoint automatizado |
+| Offline/PWA | N/A | sem PWA/service worker; CLI já é 100% local/offline por desenho |
+| Migração/dados | GAP nomeado | formato da trilha JSONL sem teste de migração entre versões |
+| Backup/restore | GAP nomeado | trilha é arquivo do lojista; sem drill de restore automatizado |
+| Caos/resiliência | GAP nomeado | sem injeção de falha (disco cheio/permissão) testada; cadeia quebrada recusa acréscimo (testado) |
+| Observabilidade | ✅ | trilha de auditoria encadeada + uptime do Pages (`uptime.yml`); sem PII (hash PBKDF2 salgado) |
+| Aceitação/UAT | GAP nomeado | sem UAT formal com lojista; cenários sintéticos declarados |
+| Regressão | ✅ | suíte completa a cada mudança no CI + `tests/test_regressao_auditoria.py` |
+| Smoke/sanidade | ✅ | uptime horário do Pages + CI em push/PR |
+| Exploratório | GAP nomeado | sem sessão charter registrada |
+| i18n | N/A | produto pt-BR por desenho (lojista brasileiro); valores pt-BR testados |
+| Usabilidade | GAP nomeado | sem teste com usuário; linguagem simples revisada nos achados |
+| Conformidade LGPD | ✅ | 100% local, chave mascarada, trilha só com hash PBKDF2 com sal por registro, exemplos sintéticos |
+| Firmware/HIL | N/A | nenhuma superfície de hardware/firmware |
+| Console silencioso (A39) | ✅ | job `console` no CI: CSP, sem inline/console/rede na demo |

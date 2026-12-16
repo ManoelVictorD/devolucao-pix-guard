@@ -4,20 +4,55 @@ Cada análise vira uma linha JSON no fim do arquivo, carregando o hash da
 linha anterior. Adulterar, apagar ou reordenar qualquer registro quebra a
 cadeia e a verificação aponta onde. É a prova que o lojista apresenta ao
 banco se a contestação (MED) aparecer depois: o que foi pedido, o que foi
-decidido, quando — sem guardar a chave Pix inteira de ninguém (só o hash).
+decidido, quando — sem guardar a chave Pix inteira de ninguém (só hash PBKDF2 com sal
+aleatório por registro — SHA-256 sem sal seria reversível por dicionário
+em chave de baixa entropia como CPF/telefone).
 """
 
 from __future__ import annotations
 
+import contextlib
+import fcntl
 import hashlib
 import json
 import os
+import threading
 from datetime import UTC, datetime
 from pathlib import Path
 
 from .modelos import ResultadoPedido, hash_chave
 
 GENESIS = "0" * 64
+_LOCK_PROCESSO = threading.Lock()
+
+
+@contextlib.contextmanager
+def _trava(caminho: Path):
+    """Trava exclusiva da trilha (threads + processos) durante ler+anexar.
+
+    Sem ela, dois processos simultâneos leem o mesmo fim de cadeia, geram
+    ``seq`` duplicado/fork de hash e a verificação passa a acusar
+    adulteração onde houve só corrida. A trava é um arquivo ``.lock``
+    irmão, com flock exclusivo mantido do início da verificação até o
+    fsync do acréscimo (e do diretório).
+    """
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    with _LOCK_PROCESSO:
+        fd = os.open(caminho.with_suffix(caminho.suffix + ".lock"), os.O_CREAT | os.O_RDWR, 0o600)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            yield
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            os.close(fd)
+
+
+def _fsync_diretorio(caminho: Path) -> None:
+    fd = os.open(caminho.parent, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
 TAMANHO_MAXIMO_AUDITORIA = 50_000_000
 
 
@@ -89,6 +124,15 @@ def registrar(
     agora: datetime | None = None,
 ) -> list[dict]:
     """Acrescenta um registro por resultado, sem tocar nos anteriores."""
+    with _trava(caminho):
+        return _registrar_travado(caminho, resultados, agora)
+
+
+def _registrar_travado(
+    caminho: Path,
+    resultados: list[ResultadoPedido],
+    agora: datetime | None = None,
+) -> list[dict]:
     verificar(caminho)  # nunca acrescentar em cima de cadeia quebrada
     existentes = _ler_linhas(caminho)
     seq = len(existentes)
@@ -121,6 +165,7 @@ def registrar(
             arquivo.write(json.dumps(registro, ensure_ascii=False, sort_keys=True) + "\n")
         arquivo.flush()
         os.fsync(arquivo.fileno())
+    _fsync_diretorio(caminho)
     return novos
 
 
@@ -135,6 +180,16 @@ def registrar_devolucao_feita(
     É este registro que faz a próxima análise enxergar o valor já devolvido
     e bloquear a duplicada, mesmo que o extrato importado esteja velho.
     """
+    with _trava(caminho):
+        return _registrar_devolucao_travado(caminho, transacao_id, valor_centavos, agora)
+
+
+def _registrar_devolucao_travado(
+    caminho: Path,
+    transacao_id: str,
+    valor_centavos: int,
+    agora: datetime | None = None,
+) -> dict:
     verificar(caminho)
     existentes = _ler_linhas(caminho)
     registro = {
@@ -156,4 +211,5 @@ def registrar_devolucao_feita(
         arquivo.write(json.dumps(registro, ensure_ascii=False, sort_keys=True) + "\n")
         arquivo.flush()
         os.fsync(arquivo.fileno())
+    _fsync_diretorio(caminho)
     return registro

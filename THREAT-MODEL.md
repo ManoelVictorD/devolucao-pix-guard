@@ -28,7 +28,7 @@ Golpe da devolução em dobro contra lojista/prestador que recebe por Pix e aten
 | T4 | Valor pedido maior que o recebido | Teto pelo restante devolvível, em centavos inteiros |
 | T5 | Pedido sem compra correspondente / casamento ambíguo | Sem transação localizada ou com >1 candidata: bloqueia |
 | T6 | Arquivo importado malicioso (fórmula, JSON duplicado, campo gigante, controle) | Limites 2 MB/5.000 linhas/300 caracteres, esquema fechado, `object_pairs_hook` anti-duplicada, fórmula rejeitada, sem eval/exec |
-| T7 | Vazamento de chave/nome em relatório ou trilha | Máscara em toda saída; trilha só com hash das chaves; exemplos sintéticos |
+| T7 | Vazamento de chave/nome em relatório ou trilha | Máscara em toda saída; trilha só com hash PBKDF2 salgado das chaves; exemplos sintéticos |
 | T8 | Adulteração/apagamento da trilha para esconder devolução | Cadeia SHA-256 só de acréscimo, `fsync`, verificação aponta o registro quebrado, recusa de acrescentar sobre cadeia quebrada |
 | T9 | XSS pelo nome/motivo no relatório HTML e na demo | `html.escape` no Python; `textContent` no JS; CSP `default-src 'none'` no relatório e `connect-src 'none'` na demo |
 | T10 | CSV injection ao abrir a exportação em planilha | Célula iniciada por `= + - @` neutralizada com apóstrofo |

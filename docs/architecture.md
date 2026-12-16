@@ -32,5 +32,5 @@ CSP connect-src 'none', textContent, trilha de sessão em memória.
 - **Centavos inteiros, nunca float** para dinheiro; float de JSON só entra se for exato ao centavo.
 - **Comparação de chave exata** após normalização; "parecida" bloqueia.
 - **Bloqueio é o padrão** quando falta prova (sem transação, ambíguo, contestada): liberar exige casamento e chave iguais.
-- **Trilha sem dado pessoal**: hash das chaves, ids e valores; verificação detecta adulteração, apagamento e reordenação.
-- **Demo espelha a regra**, não o código: mesma ordem de vereditos, hash de sessão apenas demonstrativo (a CLI usa SHA-256).
+- **Trilha sem dado pessoal**: hash PBKDF2 com sal por registro das chaves, ids e valores; verificação detecta adulteração, apagamento e reordenação.
+- **Demo espelha a regra**, não o código: mesma ordem de vereditos, hash de sessão apenas demonstrativo (a CLI usa PBKDF2-HMAC-SHA256 com sal).

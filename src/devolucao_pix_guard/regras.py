@@ -293,6 +293,19 @@ def analisar_pedido(
                 "faça no seu ritmo, pela transação.",
             )
         )
+    if pedido.chave_destino_pedida.isdigit() and len(pedido.chave_destino_pedida) == 11:
+        # 11 dígitos podem ser CPF ou telefone: dígitos iguais não provam
+        # que o TIPO da chave pedida é o mesmo da origem.
+        achados.append(
+            Achado(
+                "tipo-chave-ambiguo",
+                "Chave de 11 dígitos: pode ser CPF ou telefone",
+                "Os dígitos conferem, mas 11 dígitos servem tanto para CPF "
+                "quanto para telefone — o tipo pode ser outro. Por isso a "
+                "devolução é só pela função da transação, nunca digitando "
+                "a chave como CPF ou telefone a pedido.",
+            )
+        )
     achados.append(
         Achado(
             "chave-confere",

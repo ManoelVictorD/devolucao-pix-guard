@@ -135,7 +135,12 @@ def _sem_duplicadas(pares: list[tuple[str, object]]) -> dict:
 
 
 def _linhas(caminho: Path) -> list[dict]:
-    bruto = caminho.read_bytes()
+    # Teto conferido ANTES de carregar: stat primeiro e leitura limitada a
+    # teto+1 bytes — arquivo hostil gigante não estoura a memória.
+    if caminho.stat().st_size > TAMANHO_MAXIMO_BYTES:
+        raise ErroLeitura(f"arquivo passa de {TAMANHO_MAXIMO_BYTES // 1_000_000} MB")
+    with caminho.open("rb") as arquivo:
+        bruto = arquivo.read(TAMANHO_MAXIMO_BYTES + 1)
     if len(bruto) > TAMANHO_MAXIMO_BYTES:
         raise ErroLeitura(f"arquivo passa de {TAMANHO_MAXIMO_BYTES // 1_000_000} MB")
     try:

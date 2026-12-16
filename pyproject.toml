@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
@@ -24,10 +24,10 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=9,<10",
-    "ruff>=0.17,<1",
-    "pip-audit>=2.10,<3",
-    "bandit>=1.9,<2",
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+    "pip-audit==2.10.1",
+    "bandit==1.9.4",
 ]
 
 [project.scripts]

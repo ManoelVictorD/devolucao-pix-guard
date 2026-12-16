@@ -1,5 +1,9 @@
 # Changelog — Devolução Pix Guard
 
+## Não lançado
+
+- Correções da auditoria quíntupla de 16/12/2026: hash de chave Pix em PBKDF2 com sal aleatório por registro (SHA-256 sem sal era reversível por dicionário), trava interprocesso na trilha, teto de leitura antes de carregar, dependências dev pinadas nas versões do `uv.lock` e Socket instalando do lock, Python 3.12.16 no CI, `include-hidden-files` no Pages (security.txt), matriz de 40 camadas honesta (fuzz como GAP) e contagem corrigida para 84 testes.
+
 ## 1.0.0 — 2026-12-16
 
 - Primeira versão pública.

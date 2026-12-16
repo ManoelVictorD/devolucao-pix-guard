@@ -94,20 +94,22 @@ Sem o `transacao_id`, o casamento tenta `valor_original` + `data_original` — e
 ## Privacidade e segurança (LGPD por desenho)
 
 - **100% local**: sem rede no núcleo Python (o CI reprova import de rede), demo com CSP `connect-src 'none'`, sem conta, sem telemetria.
-- **Chave mascarada** em todo relatório (`c***@exemplo.invalid`, `***0002`); a trilha guarda só o **hash** das chaves, nunca a chave inteira.
+- **Chave mascarada** em todo relatório (`c***@exemplo.invalid`, `***0002`); a trilha guarda só **hash PBKDF2 com sal aleatório por registro** das chaves (SHA-256 sem sal seria reversível por dicionário em CPF/telefone), nunca a chave inteira.
 - Arquivo importado é entrada não confiável: limite de 2 MB / 5.000 linhas, esquema fechado (campo desconhecido reprova), JSON com campo duplicado reprova, fórmula de planilha nunca vira valor, nada é executado.
 - Relatório HTML escapa toda entrada; exportação CSV neutraliza fórmula (CSV injection).
 - Exemplos 100% sintéticos: DDD 00, domínio reservado `exemplo.invalid`, nenhum dado real.
 
 Modelo de ameaças completo em [THREAT-MODEL.md](THREAT-MODEL.md); matriz de testes em [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md); arquitetura em [docs/architecture.md](docs/architecture.md).
 
-**Canário de detecção (A49):** pendente de plantio nesta versão — a tentativa de geração do token na publicação (16/12/2026) não retornou URL; ressalva registrada no [THREAT-MODEL.md](THREAT-MODEL.md#canário-de-detecção-a49) e a trava automatizada reprova até o plantio, de propósito: canário falso não entra.
+## Canário de detecção (A49)
+
+**Pendente de plantio nesta versão:** a tentativa de geração do token na publicação (16/12/2026) não retornou URL; ressalva registrada no [THREAT-MODEL.md](THREAT-MODEL.md#canário-de-detecção-a49) e a trava automatizada reprova até o plantio, de propósito: canário falso não entra.
 
 ## Desenvolvimento
 
 ```bash
 uv sync --extra dev
-uv run pytest          # 72 testes
+uv run pytest          # 84 testes
 uv run ruff check src tests && uv run ruff format --check src tests
 uv run bandit -r src -q
 ```
