@@ -19,15 +19,21 @@ OUTRA = normalizar_chave("outra@exemplo.invalid")
 
 def _tx():
     return Transacao(
-        id="TX-1", data=date(2026, 12, 16), valor_centavos=10000,
-        chave_origem=ORIGEM, nome_pagador="Cliente Sintético",
+        id="TX-1",
+        data=date(2026, 12, 16),
+        valor_centavos=10000,
+        chave_origem=ORIGEM,
+        nome_pagador="Cliente Sintético",
     )
 
 
 def _pedido(chave=ORIGEM, valor=10000, tx_id="TX-1"):
     return PedidoDevolucao(
-        id="PED-1", transacao_id=tx_id, valor_centavos=valor,
-        chave_destino_pedida=chave, data_pedido=HOJE,
+        id="PED-1",
+        transacao_id=tx_id,
+        valor_centavos=valor,
+        chave_destino_pedida=chave,
+        data_pedido=HOJE,
         nome_solicitante="Cliente Sintético",
     )
 
