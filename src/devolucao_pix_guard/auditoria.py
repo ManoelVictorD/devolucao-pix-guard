@@ -143,7 +143,7 @@ def _registrar_travado(
     novos: list[dict] = []
     for resultado in resultados:
         seq += 1
-        registro = {
+        registro: dict[str, object] = {
             "seq": seq,
             "registrado_em": momento,
             "evento": ("devolucao_bloqueada" if resultado.bloqueado else "devolucao_liberada"),
@@ -194,7 +194,7 @@ def _registrar_devolucao_travado(
 ) -> dict:
     verificar(caminho)
     existentes = _ler_linhas(caminho)
-    registro = {
+    registro: dict[str, object] = {
         "seq": len(existentes) + 1,
         "registrado_em": (agora or datetime.now(UTC)).isoformat(),
         "evento": "devolucao_registrada",

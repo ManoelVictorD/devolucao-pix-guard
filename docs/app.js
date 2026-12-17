@@ -171,6 +171,7 @@ function analisar() {
   }
 
   caixa.className = "veredito " + classe;
+  caixa.setAttribute("role", veredito === "valor_invalido" ? "alert" : "status");
   el("carimbo").textContent = carimbo;
   el("veredito-titulo").textContent = titulo;
   el("veredito-texto").textContent = texto;

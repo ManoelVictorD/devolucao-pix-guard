@@ -25,6 +25,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = [
     "pytest==9.2.0",
+    "mypy==1.19.0",
     "ruff==0.17.7",
     "pip-audit==2.10.1",
     "bandit==1.9.4",
@@ -61,3 +62,11 @@ branch = true
 [tool.coverage.report]
 fail_under = 92
 show_missing = true
+
+[tool.mypy]
+# Type-check real no CI (A107, fechamento 17/12/2026): reprova erro de tipo em src/.
+python_version = "3.12"
+warn_return_any = true
+warn_unused_ignores = true
+no_implicit_optional = true
+ignore_missing_imports = true

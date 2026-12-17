@@ -71,7 +71,7 @@
     <div id="veredito" class="veredito bloqueado" aria-live="polite">
       <div class="carimbo" id="carimbo">BLOQUEADO</div>
       <div>
-        <h3 id="veredito-titulo">Analisando…</h3>
+        <h3 id="veredito-titulo" role="status">Carregando o simulador — analisando o cenário…</h3>
         <p id="veredito-texto"></p>
         <ul id="veredito-sinais"></ul>
       </div>
@@ -100,7 +100,7 @@
   <section class="painel" aria-labelledby="titulo-cli">
     <h2 id="titulo-cli">Na sua loja, em lote</h2>
     <p class="explicacao">A ferramenta de linha de comando importa o extrato e os pedidos (CSV/JSON com validação rigorosa), analisa o lote inteiro, bloqueia o que for golpe e grava a trilha:</p>
-    <pre><code>devolucao-pix-guard analisar extrato.csv pedidos.csv --auditoria trilha.jsonl
+    <pre tabindex="0" role="region" aria-label="Comandos da ferramenta (role para ver o comando inteiro)"><code>devolucao-pix-guard analisar extrato.csv pedidos.csv --auditoria trilha.jsonl
 devolucao-pix-guard exemplo golpe
 devolucao-pix-guard verificar-auditoria trilha.jsonl
 devolucao-pix-guard registrar-devolucao trilha.jsonl TX-1001 459,90</code></pre>
