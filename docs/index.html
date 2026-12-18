@@ -1,14 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" lang="pt-BR" lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devolução Pix Guard — nunca devolva para outra chave</title>
 <meta name="description" content="Automação local em português que trava o golpe da devolução Pix em dobro: casa o pedido de devolução com a transação original, bloqueia e explica quando a chave pedida difere da origem e guia a devolução pela função da própria transação.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://github.com; style-src 'self' 'unsafe-inline' https://github.com; script-src 'self' https://github.com; font-src 'self' data: https://github.com; connect-src 'self' https://github.com; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%233B1230'/%3E%3Cpath d='M20 24h18l-6-6M44 40H26l6 6' stroke='%23F2B705' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
+<style data-elevacao-a11y>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:title" content="Devolução Pix Guard — nunca devolva para outra chave">
+<meta property="og:description" content="Devolução Pix Guard — nunca devolva para outra chave">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <header class="topo">
