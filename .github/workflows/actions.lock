@@ -191,3 +191,5 @@ dependencies:
         repo_id: 985558803
         uses:
             - 'github/codeql-action@3c3833e0f8c1c83d449a7478aa59c036a9165498'
+# dependências transitivas foram verificadas lendo o release.yml de cada
+# dependências transitivas foram verificadas lendo o ia-adversarial.yml de cada
