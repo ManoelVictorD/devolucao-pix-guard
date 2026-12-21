@@ -1,4 +1,5 @@
 """Regressao AUD-02 21/12/2026: link ate 356px e comando ate 732px em 320px."""
+
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
