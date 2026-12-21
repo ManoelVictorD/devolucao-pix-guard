@@ -87,3 +87,26 @@ mantidos e re-verificados contra o estado atual.
 | AUD-07 Full-stack/contratos | PASSA | Nenhum contrato alterado nesta passada; suíte do repo verde no CI do HEAD resultante. |
 | AUD-08 Arsenal aplicado | PASSA | Classes novas da baseline aplicadas integralmente: matriz CodeQL por linguagem, workflow ativo e padrão anti-race do arsenal. |
 | AUD-09 Cético independente | PASSA | Re-verificação independente: HEAD relido antes do push, CI no HEAD resultante e alertas não-Scorecard conferidos após a publicação. |
+
+## Auditoria especializada — 2026-12-21 (AUD-02 layout / A149, Frente B)
+
+Erro medido ao vivo nas Pages na auditoria das 05:30: overflow horizontal de 36px em 320px (link do repositório até 356px; comando longo até 732px dentro do pre).
+Correção na mesma passada, na raiz: link com overflow-wrap:anywhere, pre contido no painel rolando no próprio bloco focável nomeado, respiros menores até 360px. Regressão nomeada
+pelo erro em `tests/test_regressao_overflow_link_comando_320.py`. Verificação local renderizada em
+320/390/768/1024/1440px: overflowX=0 em todas as larguras, console
+sem erro novo e screenshot da largura que falhou olhado. Suíte:
+pytest 91 passed, 2 skipped; gate visual integral OK (diff 0,000% nos 3 viewports). Demais auditores mantidos conforme a base mecânica das
+04:40, sem mudança nesta passada além do layout (e do CLS onde
+nomeado).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA (mantido) | Identidade preservada; correção só de largura/altura reservada, sem trocar composição. |
+| AUD-02 Layout visual | PASSA | Overflow corrigido na raiz e provado overflowX=0 em 320/390/768/1024/1440px, screenshot da largura que falhou olhado. |
+| AUD-03 UX/navegação/responsivo | PASSA (mantido) | Fluxo inalterado; conteúdo largo acessível por rolagem no próprio bloco focável onde aplicável. |
+| AUD-04 Acessibilidade/performance | PASSA | Sem regressão de foco/contraste; CLS medido localmente onde nomeado acima, dentro de 0,1. |
+| AUD-05 Front-end/console | PASSA (mantido) | Console sem erro novo na verificação local renderizada. |
+| AUD-06 Back-end/API/dados/segurança | PASSA (mantido) | Nenhum contrato, dado ou superfície de segurança alterado. |
+| AUD-07 Full-stack/contratos | PASSA (mantido) | Suíte local verde; nenhum contrato alterado. |
+| AUD-08 Arsenal/referências | PASSA (mantido) | Referências e identidade registradas nas seções anteriores, preservadas. |
+| AUD-09 Cético independente | PASSA (mantido) | Medição repetida após a correção na largura que falhou e nas demais; segunda verificação da auditoria das 05:30 confere o resultado publicado. |
