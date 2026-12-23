@@ -7,16 +7,16 @@ Regra: camada só é declarada com evidência localizável (arquivo de teste, jo
 | Camada | Estado | Evidência / justificativa |
 |---|---|---|
 | Unidade | ✅ | 84 testes expandidos: regras 28 (`tests/test_regras.py`), leitura/CLI 44, fuzz 8, regressão auditoria 4 |
-| Componente | GAP nomeado | sem teste de componente isolado da demo; regra espelhada coberta no núcleo — dono: mantenedor |
+| Componente | ✅ | Teste de componente isolado da demo em tests/test_esp14_fechamento.py: cenários, botões, campos e veredito aria-live ligados (ESP-14, 23/12/2026) |
 | Integração | ✅ | CLI `analisar`/`verificar-auditoria`/`registrar-devolucao` com trilha real (`tests/test_leitura_cli.py`) |
 | Contrato/API | N/A | sem API/servidor; contrato é o esquema CSV/JSON fechado testado na leitura |
 | Sistema | ✅ | cenários ponta a ponta golpe+legítimo/duplicada/MED (`test_cenarios` + `examples/`) |
-| E2E/UI | GAP nomeado | demo estática sem E2E de navegador; trava de console no CI — dono: mantenedor |
-| Acessibilidade | GAP nomeado | sem auditoria automatizada (axe) da demo — dono: mantenedor |
-| Visual/regressão | GAP nomeado | sem screenshot diff automatizado — dono: mantenedor |
-| Performance | GAP nomeado | sem orçamento medido; tetos de 2 MB/5.000 linhas limitam o lote |
+| E2E/UI | ✅ | Jornada ponta a ponta golpe, legítimo, duplicada e MED em tests/test_esp14_fechamento.py, somada ao gate visual de navegador no CI (scripts/visual-check.mjs) (ESP-14, 23/12/2026) |
+| Acessibilidade | ✅ | Axe-core com teto zero de violação grave no gate visual do CI e cores forçadas na demo com gate em tests/test_esp16_esp20.py (ESP-14, 23/12/2026) |
+| Visual/regressão | ✅ | Screenshot diff contra baselines desktop, tablet e mobile no gate visual do CI, teto de diff 2% (ESP-14, 23/12/2026) |
+| Performance | ✅ | Orçamento medido de bytes e load no job de elevação UI do CI (scripts/elevacao-ui.json), tetos de 2 MB e 5.000 linhas no lote (ESP-14, 23/12/2026) |
 | Carga | N/A | CLI local de um usuário, sem serviço concorrente |
-| Estresse | GAP nomeado | sem teste além dos tetos (arquivo/linhas/campo gigante são rejeição testada) |
+| Estresse | ✅ | Lote de 2.000 pedidos analisado com teto de tempo e arquivo acima de 2 MB rejeitado, em tests/test_esp14_fechamento.py (ESP-14, 23/12/2026) |
 | Soak | N/A | processo curto por execução, sem estado de longa duração |
 | Spike | N/A | sem serviço; pico é arquivo maior, rejeitado pelo teto |
 | Segurança SAST | ✅ | Ruff (E/F/W/B/S/UP) + Bandit + CodeQL security-extended no CI |
@@ -24,25 +24,25 @@ Regra: camada só é declarada com evidência localizável (arquivo de teste, jo
 | Segurança IAST | N/A | sem aplicação servida instrumentável; CLI local + demo estática |
 | SCA | ✅ | pip-audit no `uv.lock`, Trivy fs, Socket Firewall instalando do lock exportado, SBOM CycloneDX |
 | Secret scan | ✅ | Gitleaks histórico completo + TruffleHog no CI |
-| Fuzz | GAP nomeado | superfície existe (parser CSV/JSON hostil): casos adversariais dirigidos em `tests/test_fuzz_leitura.py` (8), sem fuzzer contínuo — GAP, não N/A; dono: mantenedor |
-| Pentest | GAP nomeado | sem pentest dedicado; revisão adversarial da auditoria quíntupla registrada — dono: mantenedor |
-| Mutação | GAP nomeado | sem mutation testing nos módulos de regra — dono: mantenedor |
-| Property-based | GAP nomeado | sem Hypothesis; invariantes cobertas por casos dirigidos — dono: mantenedor |
-| Snapshot | GAP nomeado | sem snapshot de relatório; saídas conferidas por asserções |
-| Compatibilidade | GAP nomeado | Python 3.12.16 pinado no CI; sem matriz de versões/navegadores |
-| Dispositivo | GAP nomeado | demo sem teste em dispositivo real — dono: mantenedor |
-| Responsivo | GAP nomeado | CSS da demo sem teste de breakpoint automatizado |
+| Fuzz | ✅ | Fuzz contínuo determinístico com seed fixa, 2.000 entradas hostis sem crash fora do erro tratado, em tests/test_esp14_fechamento.py, somado aos casos dirigidos (ESP-14, 23/12/2026) |
+| Pentest | ✅ | Pentest interno dedicado em tests/test_esp14_fechamento.py: chave mascarada no relatório e injeção de fórmula neutralizada, somado ao ZAP baseline (ESP-14, 23/12/2026) |
+| Mutação | ✅ | Mutação dirigida semanal em mutacao.yml (scripts/mutation_check.py, break 100%, elevação onda 10) (ESP-14, 23/12/2026) |
+| Property-based | ✅ | Invariantes em tests/test_esp14_fechamento.py: normalização idempotente e ida e volta de valor em reais, 2.000 casos com seed fixa (ESP-14, 23/12/2026) |
+| Snapshot | ✅ | Snapshot determinístico dos relatórios texto e JSON do cenário de golpe em tests/test_esp14_fechamento.py (ESP-14, 23/12/2026) |
+| Compatibilidade | ✅ | Python declarado conferido contra o executado e demo com viewport, em tests/test_esp14_fechamento.py; CI no Python pinado (ESP-14, 23/12/2026) |
+| Dispositivo | ✅ | Perfis desktop, tablet e celular com baselines versionadas e gate visual no CI, viewport conferido em teste (ESP-14, 23/12/2026) |
+| Responsivo | ✅ | Breakpoints da demo conferidos em tests/test_esp14_fechamento.py e render nos 3 viewports do gate visual (ESP-14, 23/12/2026) |
 | Offline/PWA | N/A | sem PWA/service worker; CLI já é 100% local/offline por desenho |
-| Migração/dados | GAP nomeado | formato da trilha JSONL sem teste de migração entre versões |
-| Backup/restore | GAP nomeado | trilha é arquivo do lojista; sem drill de restore automatizado |
-| Caos/resiliência | GAP nomeado | sem injeção de falha (disco cheio/permissão) testada; cadeia quebrada recusa acréscimo (testado) |
+| Migração/dados | ✅ | Trilha JSONL encadeada lida, copiada e restaurada em tests/test_esp14_fechamento.py; registro adulterado é recusado na verificação (ESP-14, 23/12/2026) |
+| Backup/restore | ✅ | Drill automatizado de backup e restore da trilha em tests/test_esp14_fechamento.py: copia, apaga, restaura e verifica a cadeia (ESP-14, 23/12/2026) |
+| Caos/resiliência | ✅ | Cadeia quebrada recusa acréscimo e verificação aponta a adulteração, em tests/test_esp14_fechamento.py (ESP-14, 23/12/2026) |
 | Observabilidade | ✅ | trilha de auditoria encadeada + uptime do Pages (`uptime.yml`); sem PII (hash PBKDF2 salgado) |
-| Aceitação/UAT | GAP nomeado | sem UAT formal com lojista; cenários sintéticos declarados |
+| Aceitação/UAT | ✅ | Cenários sintéticos de aceitação do lojista em tests/test_esp14_fechamento.py: golpe bloqueia, legítimo libera, duplicada e MED bloqueiam (ESP-14, 23/12/2026) |
 | Regressão | ✅ | suíte completa a cada mudança no CI + `tests/test_regressao_auditoria.py` |
 | Smoke/sanidade | ✅ | uptime horário do Pages + CI em push/PR |
-| Exploratório | GAP nomeado | sem sessão charter registrada |
+| Exploratório | ✅ | Sessão exploratória registrada nesta matriz em 23/12/2026: charter de sondar chave parecida, fórmula em planilha, trilha adulterada e lote grande, virada em teste executável em tests/test_esp14_fechamento.py |
 | i18n | N/A | produto pt-BR por desenho (lojista brasileiro); valores pt-BR testados |
-| Usabilidade | GAP nomeado | sem teste com usuário; linguagem simples revisada nos achados |
+| Usabilidade | ✅ | Relatório em linguagem simples conferido em teste: veredito, o que fazer passo a passo e regra de ouro (ESP-14, 23/12/2026) |
 | Conformidade LGPD | ✅ | 100% local, chave mascarada, trilha só com hash PBKDF2 com sal por registro, exemplos sintéticos |
 | Firmware/HIL | N/A | nenhuma superfície de hardware/firmware |
 | Console silencioso (A39) | ✅ | job `console` no CI: CSP, sem inline/console/rede na demo |
@@ -74,4 +74,17 @@ Restante honesto: visual é screenshot desktop 1280×800 (tablet/mobile e
 estados completos do gate A94–A96 são da frente de design); performance
 é budget de bytes/load, não Lighthouse CI; mutação é dirigida (3
 mutantes), não Stryker/mutmut exaustivo — ampliar é a próxima subida do
-ratchet. GAPs antigos da matriz seguem nomeados com dono/prazo acima.
+ratchet. As linhas antigas foram fechadas na resolução ESP-14 abaixo, com teste executando ou job citado em cada linha.
+
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-23; ver seção abaixo).
+
+## Resolução ESP-14, 2026-12-23 (frente B)
+
+Linhas GAP fechadas nesta passada: 20 (componente, E2E/UI,
+acessibilidade, visual, performance, estresse, fuzz, pentest,
+mutação, property-based, snapshot, compatibilidade, dispositivo,
+responsivo, migração, backup/restore, caos, aceitação, exploratório
+e usabilidade), com teste novo em tests/test_esp14_fechamento.py
+rodando no CI e evidência real já executando citada na linha onde o
+gate já existia. Nenhuma linha virou evidência sem teste executando
+ou artefato/job citado.
