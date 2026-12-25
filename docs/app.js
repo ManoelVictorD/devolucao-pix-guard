@@ -132,13 +132,13 @@ function analisar() {
     texto = "Confira os valores (ex.: 459,90). Sem valor certo, nenhuma devolução.";
   } else if (el("tx-med").checked) {
     classe = "bloqueado"; carimbo = "BLOQUEADO"; veredito = "bloquear_contestada";
-    titulo = "Compra já contestada (MED) — não devolva por fora";
+    titulo = "Compra já contestada (MED), não devolva por fora";
     texto = "O banco já está tratando a devolução pelo Mecanismo Especial de " +
       "Devolução. Devolver por fora agora é pagar duas vezes: responda à " +
       "contestação no banco com seus comprovantes.";
   } else if (txValor - txDevolvido <= 0) {
     classe = "bloqueado"; carimbo = "BLOQUEADO"; veredito = "bloquear_duplicada";
-    titulo = "Já devolvido por inteiro — duplicada";
+    titulo = "Já devolvido por inteiro, duplicada";
     texto = "Já constam " + reais(txDevolvido) + " devolvidos de " + reais(txValor) +
       ". Uma nova devolução seria a segunda pelo mesmo Pix.";
   } else if (pedValor > txValor - txDevolvido) {
@@ -164,7 +164,7 @@ function analisar() {
       "só pela função da transação.";
   } else {
     classe = "liberado"; carimbo = "DEVOLVER"; veredito = "devolver_pela_transacao";
-    titulo = "Chave confere — devolva pela função da transação";
+    titulo = "Chave confere, devolva pela função da transação";
     texto = "Mesmo com a chave igual, não digite a chave na mão: Pix digitado é um " +
       "pagamento novo, sem vínculo com a compra. Use o “Devolver” da transação " +
       "original e guarde o comprovante.";

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Devolução Pix Guard — nunca devolva para outra chave</title>
+<title>Devolução Pix Guard: nunca devolva para outra chave</title>
 <meta name="description" content="Automação local em português que trava o golpe da devolução Pix em dobro: casa o pedido de devolução com a transação original, bloqueia e explica quando a chave pedida difere da origem e guia a devolução pela função da própria transação.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%233B1230'/%3E%3Cpath d='M20 24h18l-6-6M44 40H26l6 6' stroke='%23F2B705' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
 <link rel="stylesheet" href="a11y-elevacao.css">
-<meta property="og:title" content="Devolução Pix Guard — nunca devolva para outra chave">
+<meta property="og:title" content="Devolução Pix Guard: nunca devolva para outra chave">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 </head>
@@ -20,7 +20,7 @@
   <div class="marca" aria-hidden="true">⇄</div>
   <div>
     <h1>Devolução <span class="destaque">Pix Guard</span></h1>
-    <p class="subtitulo">O golpe é simples: o golpista paga, diz que foi engano, pede a devolução <strong>para outra chave</strong> — e depois contesta a compra original no MED. Você devolve <strong>duas vezes</strong>. Esta ferramenta casa cada pedido com a transação original, <strong>bloqueia e explica</strong> quando a chave pedida difere da origem, e guia a devolução pela função da própria transação.</p>
+    <p class="subtitulo">O golpe é simples: o golpista paga, diz que foi engano, pede a devolução <strong>para outra chave</strong>, e depois contesta a compra original no MED. Você devolve <strong>duas vezes</strong>. Esta ferramenta casa cada pedido com a transação original, <strong>bloqueia e explica</strong> quando a chave pedida difere da origem, e guia a devolução pela função da própria transação.</p>
   </div>
   <div class="selo-estado">100% local · nada sai do navegador</div>
 </header>
@@ -28,7 +28,7 @@
 <main id="conteudo">
   <section class="painel" aria-labelledby="titulo-simulador">
     <h2 id="titulo-simulador">Simulador do balcão</h2>
-    <p class="explicacao">Dados de exemplo <strong>sintéticos</strong> (nenhum dado real). Troque os campos e veja o veredito na hora — é a mesma regra da ferramenta de linha de comando.</p>
+    <p class="explicacao">Dados de exemplo <strong>sintéticos</strong> (nenhum dado real). Troque os campos e veja o veredito na hora, é a mesma regra da ferramenta de linha de comando.</p>
     <div class="acoes" role="group" aria-label="Cenários de exemplo">
       <button type="button" data-cenario="golpe">O golpe da outra chave</button>
       <button type="button" data-cenario="legitimo" class="secundario">Devolução legítima</button>
@@ -76,7 +76,7 @@
     <div id="veredito" class="veredito bloqueado" aria-live="polite">
       <div class="carimbo" id="carimbo">BLOQUEADO</div>
       <div>
-        <h3 id="veredito-titulo" role="status">Carregando o simulador — analisando o cenário…</h3>
+        <h3 id="veredito-titulo" role="status">Carregando o simulador: analisando o cenário…</h3>
         <p id="veredito-texto"></p>
         <ul id="veredito-sinais"></ul>
       </div>
@@ -91,15 +91,15 @@
         <li>Confira: o destino é a conta de origem, <strong>sem digitar chave nenhuma</strong>.</li>
         <li>Confirme o valor e guarde o comprovante; registre na trilha de auditoria.</li>
       </ol>
-      <p class="alerta-med"><strong>E se contestarem depois (MED)?</strong> Não devolva de novo. Responda ao banco com o comprovante da devolução pela transação e a trilha de auditoria. Quem devolveu pela função da transação não paga duas vezes; quem devolveu para chave digitada, geralmente paga. A contestação pode ser pedida em até 80 dias da transação — confirme sempre no seu banco.</p>
+      <p class="alerta-med"><strong>E se contestarem depois (MED)?</strong> Não devolva de novo. Responda ao banco com o comprovante da devolução pela transação e a trilha de auditoria. Quem devolveu pela função da transação não paga duas vezes; quem devolveu para chave digitada, geralmente paga. A contestação pode ser pedida em até 80 dias da transação, confirme sempre no seu banco.</p>
     </div>
   </section>
 
   <section class="painel" aria-labelledby="titulo-trilha">
     <h2 id="titulo-trilha">Trilha de auditoria desta sessão</h2>
-    <p class="explicacao">Cada veredito entra na trilha encadeada por hash, igual à ferramenta: adulterar um registro quebra a cadeia. Aqui é demonstração em memória — na CLI, a trilha é um arquivo só de acréscimo, sem guardar a chave inteira de ninguém.</p>
+    <p class="explicacao">Cada veredito entra na trilha encadeada por hash, igual à ferramenta: adulterar um registro quebra a cadeia. Aqui é demonstração em memória, na CLI, a trilha é um arquivo só de acréscimo, sem guardar a chave inteira de ninguém.</p>
     <ol id="trilha" class="trilha"></ol>
-    <p id="trilha-vazia" class="explicacao">Nenhum registro ainda — o primeiro veredito entra automaticamente.</p>
+    <p id="trilha-vazia" class="explicacao">Nenhum registro ainda, o primeiro veredito entra automaticamente.</p>
   </section>
 
   <section class="painel" aria-labelledby="titulo-cli">
@@ -116,7 +116,7 @@ devolucao-pix-guard registrar-devolucao trilha.jsonl TX-1001 459,90</code></pre>
 </main>
 
 <footer>
-  <p>Regra de ouro: <strong>devolução só pela função da própria transação</strong> — nunca para chave digitada a pedido de quem chamou.</p>
+  <p>Regra de ouro: <strong>devolução só pela função da própria transação</strong>, nunca para chave digitada a pedido de quem chamou.</p>
   <p>Feito por Manoel Victor Duarte · exemplos sintéticos, nenhum dado real · orientação geral, confirme prazos e funções no seu banco.</p>
 </footer>
 <script src="app.js"></script>
