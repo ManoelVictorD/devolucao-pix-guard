@@ -139,6 +139,11 @@ try {
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(200);
     const shot = await page.screenshot({ type: "png", animations: "disabled" });
+    // Captura atual sempre gravada: o CI a publica como artifact para a
+    // revisão visual e para a atualização da baseline com a imagem do
+    // próprio runner, sem depender de reprodução local.
+    mkdirSync(join(raiz, "visual-actual"), { recursive: true });
+    writeFileSync(join(raiz, "visual-actual", `${vp.nome}.png`), shot);
     const baselinePath = join(baselinesDir, `${vp.nome}.png`);
     if (atualizar || !existsSync(baselinePath)) {
       writeFileSync(baselinePath, shot);

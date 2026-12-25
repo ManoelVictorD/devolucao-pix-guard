@@ -23,3 +23,6 @@ relatorio.html
 
 trilha.jsonl
 *.jsonl
+
+# Capturas visuais atuais do QA (artifact do CI, nunca versionar)
+visual-actual/

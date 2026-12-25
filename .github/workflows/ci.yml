@@ -332,7 +332,15 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/visual-check.mjs
       - name: Estados de UI (carregando/vazio/erro)
+        if: ${{ !cancelled() }}
         run: node tests/estados-ui.mjs
+      - name: Publicar capturas visuais atuais para revisão
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: visual-actual-devolucao-pix-guard
+          path: visual-actual
+          if-no-files-found: ignore
 
   semgrep:
     name: Semgrep (SAST)
