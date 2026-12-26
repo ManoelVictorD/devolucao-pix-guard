@@ -53,3 +53,31 @@ CodeQL, no molde da frota: `pipx install semgrep==1.188.0` e
 enviado ao code scanning. Achado de severidade ERROR reprova o job.
 Regras gratuitas do registro público, sem conta paga. Evidência: job
 `semgrep` no workflow e CI verde no HEAD desta atualização.
+## Passada ESP-08 a ESP-14 (2026-12-26)
+
+- ESP-08 desktop: N/A. Ferramenta de linha de comando e página
+  estática de demonstração, sem Electron e sem cliente TLS desktop.
+- ESP-09 IoT: N/A. Sem firmware, maquineta ou dispositivo; o Pix aqui
+  é arquivo de extrato e pedido, não hardware do produto.
+- ESP-10 cloud e SRE: PASSA. Orçamento de erro em `docs/SLO.md` com
+  janela de 30 dias e parada de mudanças de regra como consequência.
+- ESP-11 ofensiva: N/A. Sem servidor ou API própria para refletir
+  origem; a CLI não abre porta e a demonstração é estática.
+- ESP-12 defensiva e AppSec (SSDF PW.7): PASSA, decisão abaixo.
+- ESP-13 privacidade: PASSA. Registro do art. 37 em `PRIVACY.md` com
+  leitura local, decisão, relatório mascarado e trilha com hash.
+- ESP-14 QA: PASSA. `tests/test_transicao_estado_esp14.py` atravessa
+  os vereditos conforme o pedido muda, 7 de 7 transições do modelo,
+  incluindo pedido repetido após devolução total caindo em duplicada.
+
+### Revisão por tipo de mudança (PW.7)
+
+| Mudança | Revisão legível | Análise automatizada existente |
+|---|---|---|
+| Regra de bloqueio ou casamento | Caso do golpe refeito à mão no diff | Pytest, Ruff, mypy e Bandit no CI |
+| Leitura de extrato e pedidos | Formato hostil pensado antes do código | Fuzz de leitura, Semgrep e CodeQL |
+| Relatório e auditoria | Conferência de que chave sai mascarada | Testes de regressão, Gitleaks |
+| Dependência | Diff do `uv.lock` lido por inteiro | pip-audit e revisão de dependências |
+
+Triagem da passada: nenhum bloqueio contornável encontrado nas regras
+lidas; lacunas eram de registro e de teste de transição, fechadas aqui.
